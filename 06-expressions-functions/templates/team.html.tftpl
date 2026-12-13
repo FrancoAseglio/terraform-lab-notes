@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Team (${environment})</title></head>
+<body>
+  <h1>Team, ${upper(environment)} environment</h1>
+  <ul>
+%{ for u in users ~}
+    <li>${u.name} (${u.role})%{ if !u.active } [inactive]%{ endif }</li>
+%{ endfor ~}
+  </ul>
+  <p>${length([for u in users : u if u.active])} of ${length(users)} people are active.</p>
+</body>
+</html>
