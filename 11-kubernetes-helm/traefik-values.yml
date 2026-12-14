@@ -1,0 +1,12 @@
+# Helm values for the Traefik chart (same idea as k8s-lab-notes, lab 04):
+# expose Traefik's web entry point as NodePort 30080, which cluster.yml maps
+# to localhost:8088.
+service:
+  spec:
+    type: NodePort
+
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443

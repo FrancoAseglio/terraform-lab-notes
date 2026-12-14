@@ -1,0 +1,23 @@
+# =============================================================================
+# cluster.yml  -  kind cluster for Session 11
+# =============================================================================
+# Used with:   kind create cluster --name tflab --config cluster.yml
+#
+# Created OUTSIDE Terraform on purpose: the kubernetes and helm providers in
+# main.tf need a running cluster to connect to (see the README, Step 1).
+#
+#   curl localhost:8088 -> node container :30080 -> Traefik (NodePort) -> app
+#
+# NOTE: host port 8088 must be free. Change hostPort here and in main.tf
+#       (local.host_port) if something else uses it.
+# =============================================================================
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+- role: control-plane
+  extraPortMappings:
+  - containerPort: 30080   # NodePort of Traefik's web entry point
+    hostPort: 8088
+    protocol: TCP
+- role: worker
